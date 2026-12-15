@@ -121,6 +121,41 @@
     margin-bottom: var(--space-4);
 }
 
+.student-stat-grid {
+    margin-bottom: var(--space-8);
+}
+
+.student-stat-grid .stat-card {
+    min-height: 104px;
+}
+
+.student-programme-panel,
+.student-enquiries-panel {
+    margin-bottom: var(--space-6);
+}
+
+.student-programme-panel .panel-header,
+.student-enquiries-panel .panel-header {
+    margin-bottom: var(--space-6);
+}
+
+.student-programme-panel .account-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.student-programme-panel .account-summary div {
+    display: grid;
+    gap: var(--space-2);
+    min-height: 88px;
+    align-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+    background: var(--color-cream);
+}
+
 .overview-stat-grid {
     margin-bottom: var(--space-8);
 }

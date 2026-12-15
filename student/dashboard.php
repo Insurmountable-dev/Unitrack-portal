@@ -56,7 +56,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <?php unset($_SESSION['flash_success']); ?>
         <?php endif; ?>
 
-        <div class="stat-grid">
+        <div class="stat-grid student-stat-grid">
             <article class="stat-card">
                 <span>Registration number</span>
                 <strong class="stat-text"><?php echo e($student['registration_number']); ?></strong>
@@ -71,7 +71,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             </article>
         </div>
 
-        <section class="panel">
+        <section class="panel student-programme-panel">
             <div class="panel-header">
                 <h2>Academic programme</h2>
                 <a href="../programmes/view.php">View programme</a>
@@ -99,7 +99,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <?php endif; ?>
         </section>
 
-        <section class="panel">
+        <section class="panel student-enquiries-panel">
             <div class="panel-header">
                 <h2>Recent enquiries</h2>
                 <a href="../enquiries/index.php">View all</a>
