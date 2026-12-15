@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../config/site.php';
+
 if (!isset($pageTitle)) {
     $pageTitle = 'UniTrack Portal';
 }
@@ -12,9 +14,9 @@ if (!isset($bodyClass)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo e($pageTitle); ?> | UniTrack Portal</title>
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/style.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/auth.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/dashboard.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/responsive.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/tokens.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/base.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/layout.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/components.css">
 </head>
 <body class="<?php echo e($bodyClass); ?>">

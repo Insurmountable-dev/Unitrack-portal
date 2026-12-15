@@ -1,0 +1,42 @@
+:root {
+    --color-navy: #142B4A;
+    --color-institutional-blue: #1D4E89;
+    --color-accent-blue: #3677B9;
+    --color-background: #F5F7FA;
+    --color-surface: #FFFFFF;
+    --color-text: #172536;
+    --color-secondary-text: #64748B;
+    --color-border: #E2E8F0;
+    --color-success: #16865B;
+    --color-warning: #D99022;
+    --color-danger: #C74747;
+
+    --font-family: Inter, "Segoe UI", Arial, sans-serif;
+    --font-size-body: 15px;
+    --font-size-small: 13px;
+    --font-size-label: 13px;
+    --font-size-button: 14px;
+    --font-size-card: 18px;
+    --font-size-section: 22px;
+    --font-size-page: 30px;
+    --line-height-body: 1.55;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --radius-control: 6px;
+    --radius-card: 8px;
+    --radius-pill: 999px;
+    --shadow-subtle: 0 8px 24px rgba(20, 43, 74, 0.08);
+    --color-focus-ring: rgba(54, 119, 185, 0.18);
+    --container-width: 1120px;
+    --sidebar-width: 236px;
+    --topbar-height: 64px;
+    --control-height: 44px;
+    --tap-target: 40px;
+    --transition-fast: 180ms ease;
+}
