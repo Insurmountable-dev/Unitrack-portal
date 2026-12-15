@@ -148,6 +148,49 @@
     padding: var(--space-8);
 }
 
+.app-topbar {
+    min-height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin: calc(var(--space-8) * -1) calc(var(--space-8) * -1) var(--space-6);
+    padding: var(--space-3) var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.app-user {
+    display: grid;
+    text-align: right;
+}
+
+.app-user-label,
+.detail-label {
+    color: var(--color-secondary-text);
+    font-size: var(--font-size-small);
+}
+
+.app-mobile-menu {
+    display: none;
+}
+
+.account-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.account-summary div {
+    display: grid;
+    gap: var(--space-1);
+    border-right: 1px solid var(--color-border);
+}
+
+.account-summary div:last-child {
+    border-right: 0;
+}
+
 .auth-layout {
     min-height: calc(100vh - 180px);
     display: grid;
@@ -432,6 +475,70 @@
 
     .app-sidebar a {
         white-space: nowrap;
+    }
+
+    .app-topbar {
+        margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-6);
+        padding-inline: var(--space-4);
+    }
+
+    .app-user {
+        display: none;
+    }
+
+    .app-mobile-menu {
+        position: relative;
+        display: block;
+    }
+
+    .app-mobile-menu summary {
+        min-height: var(--tap-target);
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control);
+        padding-inline: var(--space-3);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .app-mobile-menu nav {
+        position: absolute;
+        top: calc(100% + var(--space-2));
+        right: 0;
+        z-index: 30;
+        width: 220px;
+        display: grid;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        padding: var(--space-2);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-subtle);
+    }
+
+    .app-mobile-menu nav a {
+        min-height: var(--tap-target);
+        display: flex;
+        align-items: center;
+        border-radius: var(--radius-control);
+        padding-inline: var(--space-3);
+        color: var(--color-text);
+        text-decoration: none;
+    }
+
+    .account-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .account-summary div {
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: var(--space-3);
+    }
+
+    .account-summary div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
     }
 
     .footer-grid,

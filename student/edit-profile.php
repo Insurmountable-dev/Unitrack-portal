@@ -129,7 +129,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/app_topbar.php'; ?>
+        <div class="page-header">
             <div>
                 <p class="eyebrow">Student profile</p>
                 <h1>Edit profile</h1>
@@ -148,6 +149,9 @@ require_once __DIR__ . '/../includes/navbar.php';
         <section class="panel">
             <form method="post" action="edit-profile.php" class="form-grid">
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                <fieldset class="form-section form-group-full">
+                    <legend>Identity and account</legend>
+                    <div class="form-grid">
                 <div class="form-group">
                     <label for="registration_number">Registration number</label>
                     <input id="registration_number" type="text" name="registration_number" maxlength="50" required value="<?php echo e($student['registration_number']); ?>">
@@ -156,6 +160,11 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <label for="email">Email</label>
                     <input id="email" type="email" name="email" maxlength="150" required value="<?php echo e($student['email']); ?>">
                 </div>
+                    </div>
+                </fieldset>
+                <fieldset class="form-section form-group-full">
+                    <legend>Personal details</legend>
+                    <div class="form-grid">
                 <div class="form-group">
                     <label for="first_name">First name</label>
                     <input id="first_name" type="text" name="first_name" maxlength="100" required value="<?php echo e($student['first_name']); ?>">
@@ -188,6 +197,11 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <label for="address">Address</label>
                     <textarea id="address" name="address" maxlength="255" rows="3"><?php echo e($student['address']); ?></textarea>
                 </div>
+                    </div>
+                </fieldset>
+                <fieldset class="form-section form-group-full">
+                    <legend>Academic information</legend>
+                    <div class="form-grid">
                 <div class="form-group form-group-full">
                     <label for="programme_id">Academic programme</label>
                     <select id="programme_id" name="programme_id">
@@ -199,6 +213,8 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <?php endforeach; ?>
                     </select>
                 </div>
+                    </div>
+                </fieldset>
                 <div class="form-actions form-group-full">
                     <button type="submit" class="button button-primary">Save changes</button>
                     <a class="button button-secondary" href="profile.php">Cancel</a>
