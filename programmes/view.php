@@ -56,8 +56,8 @@ require_once __DIR__ . '/../includes/navbar.php';
         <section class="panel">
             <?php if ($programme): ?>
                 <dl class="details-grid">
+                    <div><dt>Course code</dt><dd><strong><?php echo e($programme['programme_code']); ?></strong></dd></div>
                     <div><dt>Programme</dt><dd><?php echo e($programme['programme_name']); ?></dd></div>
-                    <div><dt>Programme code</dt><dd><?php echo e($programme['programme_code']); ?></dd></div>
                     <div><dt>Duration</dt><dd><?php echo e($programme['duration']); ?></dd></div>
                     <div class="details-full"><dt>Description</dt><dd><?php echo e($programme['description'] ?: 'No description available.'); ?></dd></div>
                 </dl>
@@ -65,6 +65,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="muted"><?php echo $_SESSION['role'] === 'student' ? 'No academic programme has been assigned to your profile.' : 'Programme not found.'; ?></p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

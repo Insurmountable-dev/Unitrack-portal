@@ -102,6 +102,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 </div>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

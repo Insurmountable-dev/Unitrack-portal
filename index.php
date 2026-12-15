@@ -88,7 +88,7 @@ require_once __DIR__ . '/includes/navbar.php';
                 <div class="programmes-grid">
                     <?php foreach ($programmes as $programme): ?>
                         <article class="programme-card">
-                            <p class="programme-code"><?php echo e($programme['programme_code']); ?></p>
+                            <p class="programme-code"><span>Course code</span> <?php echo e($programme['programme_code']); ?></p>
                             <h3><?php echo e($programme['programme_name']); ?></h3>
                             <p><?php echo e($programme['description'] ?: 'Programme information is available from the department.'); ?></p>
                             <p class="programme-duration">Duration: <?php echo e($programme['duration']); ?></p>

@@ -5,6 +5,7 @@ $pendingCount = (int) $mysqli->query(
 $adminScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
 $adminInitials = 'AD';
 ?>
+<input class="adm-collapse-toggle" type="checkbox" id="adm-collapse-toggle">
 <input class="adm-drawer-toggle" type="checkbox" id="adm-drawer-toggle">
 <aside class="adm-sidebar" aria-label="Administrator portal navigation">
     <div class="adm-sidebar-brand">

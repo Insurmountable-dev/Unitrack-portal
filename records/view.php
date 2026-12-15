@@ -46,12 +46,12 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <div><dt>County</dt><dd><?php echo e($student['county'] ?: 'Not provided'); ?></dd></div>
                     <div><dt>Address</dt><dd><?php echo e($student['address'] ?: 'Not provided'); ?></dd></div>
                     <div><dt>Programme</dt><dd><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></dd></div>
-                    <div><dt>Programme code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
+                    <div><dt>Course code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
                 </dl>
             <?php else: ?>
                 <p class="muted">Student record not found.</p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

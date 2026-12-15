@@ -63,6 +63,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="muted">Enquiry not found or it does not belong to your account.</p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

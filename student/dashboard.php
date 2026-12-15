@@ -83,7 +83,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <strong><?php echo e($student['programme_name']); ?></strong>
                     </div>
                     <div>
-                        <span class="detail-label">Programme code</span>
+                        <span class="detail-label">Course code</span>
                         <strong><?php echo e($student['programme_code']); ?></strong>
                     </div>
                     <div>
@@ -133,6 +133,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 </div>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -136,7 +136,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <input id="programme_name" type="text" name="programme_name" maxlength="150" required value="<?php echo e($programme['programme_name']); ?>">
                     </div>
                     <div class="form-group">
-                        <label for="programme_code">Programme code</label>
+                        <label for="programme_code">Course code</label>
                         <input id="programme_code" type="text" name="programme_code" maxlength="30" required value="<?php echo e($programme['programme_code']); ?>">
                     </div>
                     <div class="form-group">
@@ -167,12 +167,12 @@ require_once __DIR__ . '/../includes/navbar.php';
             <section class="panel">
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th scope="col">Programme</th><th scope="col">Code</th><th scope="col">Duration</th><th scope="col">Actions</th></tr></thead>
+                        <thead><tr><th scope="col">Course code</th><th scope="col">Programme</th><th scope="col">Duration</th><th scope="col">Actions</th></tr></thead>
                         <tbody>
                             <?php foreach ($programmes as $item): ?>
                                 <tr>
+                                    <td><strong><?php echo e($item['programme_code']); ?></strong></td>
                                     <td><?php echo e($item['programme_name']); ?></td>
-                                    <td><?php echo e($item['programme_code']); ?></td>
                                     <td><?php echo e($item['duration']); ?></td>
                                     <td class="table-actions">
                                         <a class="action-link" href="view.php?id=<?php echo (int) $item['programme_id']; ?>" aria-label="View programme"><?php echo icon('eye', 'icon-sm'); ?> View</a>
@@ -187,6 +187,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 </div>
             </section>
         <?php endif; ?>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
