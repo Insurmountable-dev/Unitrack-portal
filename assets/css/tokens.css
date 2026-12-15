@@ -1,15 +1,19 @@
 :root {
-    --color-navy: #142B4A;
-    --color-institutional-blue: #1D4E89;
-    --color-accent-blue: #3677B9;
-    --color-background: #F5F7FA;
+    --color-espresso: #3B2418;
+    --color-warm-brown: #6B4128;
+    --color-light-brown: #9A6B47;
+    --color-cream: #FAF5EE;
     --color-surface: #FFFFFF;
-    --color-text: #172536;
-    --color-secondary-text: #64748B;
-    --color-border: #E2E8F0;
-    --color-success: #16865B;
-    --color-warning: #D99022;
-    --color-danger: #C74747;
+    --color-text: #2A1D15;
+    --color-secondary-text: #7A6A5E;
+    --color-border: #E8DFD3;
+    --color-gold: #C89B3C;
+    --color-success: #2F6B4F;
+    --color-warning: #B7791F;
+    --color-danger: #B3402F;
+    --color-admin-dark: #2E1B12;
+    --color-sidebar-divider: rgba(200, 155, 60, 0.35);
+    --color-backdrop: rgba(43, 29, 21, 0.45);
 
     --font-family: Inter, "Segoe UI", Arial, sans-serif;
     --font-size-body: 15px;
@@ -31,8 +35,8 @@
     --radius-control: 6px;
     --radius-card: 8px;
     --radius-pill: 999px;
-    --shadow-subtle: 0 8px 24px rgba(20, 43, 74, 0.08);
-    --color-focus-ring: rgba(54, 119, 185, 0.18);
+    --shadow-subtle: 0 8px 24px rgba(59, 36, 24, 0.10);
+    --color-focus-ring: rgba(154, 107, 71, 0.24);
     --container-width: 1120px;
     --sidebar-width: 236px;
     --topbar-height: 64px;

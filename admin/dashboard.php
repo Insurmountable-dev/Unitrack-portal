@@ -28,7 +28,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
         <div class="page-header">
             <div>
                 <p class="eyebrow">Administration</p>

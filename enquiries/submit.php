@@ -49,7 +49,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <?php require_once __DIR__ . '/../includes/app_topbar.php'; ?>
+        <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
         <div class="page-header">
             <div><p class="eyebrow">Student support</p><h1>Submit an enquiry</h1></div>
             <a class="button button-secondary" href="index.php">View enquiries</a>

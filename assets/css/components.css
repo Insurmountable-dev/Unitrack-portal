@@ -16,23 +16,23 @@
 
 .button-primary {
     color: var(--color-surface);
-    background: var(--color-institutional-blue);
+    background: var(--color-warm-brown);
 }
 
 .button-primary:hover {
     color: var(--color-surface);
-    background: var(--color-navy);
+    background: var(--color-espresso);
 }
 
 .button-secondary {
-    color: var(--color-institutional-blue);
+    color: var(--color-warm-brown);
     border-color: var(--color-border);
     background: var(--color-surface);
 }
 
 .button-secondary:hover {
-    color: var(--color-navy);
-    border-color: var(--color-accent-blue);
+    color: var(--color-espresso);
+    border-color: var(--color-light-brown);
 }
 
 .button-danger {
@@ -42,7 +42,7 @@
 
 .button-danger:hover {
     color: var(--color-surface);
-    background: var(--color-navy);
+    background: var(--color-espresso);
 }
 
 .button:disabled,
@@ -146,7 +146,7 @@
 .stat-card strong {
     display: block;
     margin-top: var(--space-2);
-    color: var(--color-navy);
+    color: var(--color-espresso);
     font-size: var(--font-size-page);
 }
 
@@ -169,7 +169,7 @@
 
 .form-section legend {
     padding-inline: var(--space-2);
-    color: var(--color-navy);
+    color: var(--color-espresso);
     font-size: var(--font-size-label);
     font-weight: 700;
 }
@@ -219,7 +219,7 @@
 .form-group select:focus,
 .form-group textarea:focus,
 .search-form input:focus {
-    border-color: var(--color-accent-blue);
+    border-color: var(--color-light-brown);
     outline: 3px solid var(--color-focus-ring);
 }
 
@@ -261,8 +261,8 @@
 }
 
 .alert-info {
-    color: var(--color-institutional-blue);
-    border-left-color: var(--color-institutional-blue);
+    color: var(--color-warm-brown);
+    border-left-color: var(--color-warm-brown);
     background: var(--color-surface);
 }
 
@@ -284,9 +284,9 @@
 }
 
 .status-in-progress {
-    color: var(--color-institutional-blue);
+    color: var(--color-warm-brown);
     background: var(--color-surface);
-    border: 1px solid var(--color-institutional-blue);
+    border: 1px solid var(--color-warm-brown);
 }
 
 .status-resolved {
@@ -320,7 +320,7 @@ th {
     top: 0;
     z-index: 1;
     color: var(--color-secondary-text);
-    background: var(--color-background);
+    background: var(--color-cream);
     font-size: var(--font-size-label);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -331,7 +331,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background: var(--color-background);
+    background: var(--color-cream);
 }
 
 .table-actions,
@@ -366,7 +366,7 @@ tbody tr:hover {
 
 .details-grid dd {
     margin-top: var(--space-1);
-    color: var(--color-navy);
+    color: var(--color-espresso);
     font-weight: 600;
 }
 
@@ -380,7 +380,7 @@ tbody tr:hover {
 
 .programme-code,
 .feature-label {
-    color: var(--color-institutional-blue);
+    color: var(--color-warm-brown);
     font-size: var(--font-size-small);
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -405,6 +405,46 @@ tbody tr:hover {
     display: inline-flex;
     align-items: center;
     font-weight: 600;
+}
+
+.icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+.icon-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.icon-md {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-lg,
+button .icon-lg,
+.button .icon-lg {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-xl {
+    width: 24px;
+    height: 24px;
 }
 
 .text-danger,
