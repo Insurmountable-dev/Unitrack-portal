@@ -121,6 +121,22 @@
     margin-bottom: var(--space-4);
 }
 
+.overview-stat-grid {
+    margin-bottom: var(--space-8);
+}
+
+.overview-details-panel {
+    margin-top: 0;
+}
+
+.overview-details-panel .panel-header {
+    margin-bottom: var(--space-6);
+}
+
+.overview-details-panel .table-wrap {
+    margin-top: var(--space-2);
+}
+
 .stat-grid,
 .feature-grid,
 .programmes-grid,

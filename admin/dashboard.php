@@ -44,7 +44,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <?php unset($_SESSION['flash_success']); ?>
         <?php endif; ?>
 
-        <div class="stat-grid stat-grid-four">
+        <div class="stat-grid stat-grid-four overview-stat-grid">
             <article class="stat-card stat-card-flex">
                 <span>Registered students</span>
                 <strong><?php echo $studentCount; ?></strong>
@@ -63,7 +63,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             </article>
         </div>
 
-        <section class="panel">
+        <section class="panel overview-details-panel">
             <div class="panel-header">
                 <h2>Recently registered students</h2>
                 <a href="students.php">View all students</a>
