@@ -292,6 +292,10 @@
     align-items: start;
 }
 
+.contact-section .contact-grid {
+    grid-template-columns: 1fr;
+}
+
 .contact-form {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -308,22 +312,27 @@
 
 .contact-details {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
     gap: var(--space-4);
+    margin: var(--space-8) 0 0;
 }
 
 .contact-details div {
     min-width: 0;
+    min-height: 184px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     border: 1px solid var(--color-border);
-    border-top: 3px solid var(--color-gold);
-    border-radius: var(--radius-card);
-    padding: var(--space-5, 20px);
-    background: var(--color-cream);
-    box-shadow: 0 4px 14px rgba(59, 36, 24, 0.05);
+    border-radius: 14px;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-subtle);
 }
 
 .contact-details dt {
-    margin-bottom: var(--space-2);
+    margin: var(--space-4) 0 var(--space-2);
     color: var(--color-secondary-text);
     font-size: var(--font-size-small);
     font-weight: 600;
@@ -332,15 +341,42 @@
 }
 
 .contact-details dd {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-3);
+    display: block;
+    width: 100%;
     margin: 0;
-    overflow-wrap: anywhere;
     color: var(--color-espresso);
     font-weight: 600;
     line-height: 1.55;
+}
+
+.contact-details div:nth-child(1) dd {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-details div:nth-child(2) dd {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.contact-details div:nth-child(n+3) dd {
+    font-size: 14px;
+}
+
+.contact-details div {
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.contact-details div:hover {
+    border-color: var(--color-light-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(59, 36, 24, 0.10);
+}
+
+.contact-details div > .icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-warm-brown);
 }
 
 .contact-details dd .icon {

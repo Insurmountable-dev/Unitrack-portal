@@ -8,6 +8,7 @@ if ($studentRecord) {
 }
 $studentScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
 ?>
+<input class="stu-collapse-toggle" type="checkbox" id="stu-collapse-toggle">
 <input class="stu-drawer-toggle" type="checkbox" id="stu-drawer-toggle">
 <aside class="stu-sidebar" aria-label="Student portal navigation">
     <div class="stu-sidebar-brand">

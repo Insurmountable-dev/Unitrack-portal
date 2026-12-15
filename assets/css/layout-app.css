@@ -90,6 +90,19 @@
     display: none;
 }
 
+.stu-collapse-button {
+    width: var(--tap-target);
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    color: var(--color-warm-brown);
+    background: var(--color-surface);
+    cursor: pointer;
+}
+
 .stu-profile-menu {
     position: relative;
 }
@@ -207,7 +220,8 @@
 
 .stu-drawer-toggle,
 .adm-drawer-toggle,
-.adm-collapse-toggle {
+.adm-collapse-toggle,
+.stu-collapse-toggle {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -225,6 +239,54 @@
     padding: var(--space-6) var(--space-4);
     color: var(--color-surface);
     background: var(--color-espresso);
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) {
+    grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar {
+    width: 82px;
+    align-items: center;
+    padding-inline: var(--space-2);
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-brand {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-brand div,
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-label,
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-nav a span,
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-user div,
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-logout {
+    display: none;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-nav {
+    width: 100%;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-nav a {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-nav a.active::before {
+    right: 0;
+    width: 3px;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-sidebar-user {
+    width: 100%;
+    grid-template-columns: 40px;
+    justify-content: center;
+}
+
+.student-page .dashboard-layout:has(.stu-collapse-toggle:checked) .stu-collapse-button .icon {
+    transform: rotate(180deg);
 }
 
 .adm-sidebar {
@@ -484,7 +546,9 @@
     }
 
     .adm-collapse-button,
-    .admin-page .dashboard-layout:has(.adm-collapse-toggle:checked) {
+    .stu-collapse-button,
+    .admin-page .dashboard-layout:has(.adm-collapse-toggle:checked),
+    .student-page .dashboard-layout:has(.stu-collapse-toggle:checked) {
         display: none;
     }
 

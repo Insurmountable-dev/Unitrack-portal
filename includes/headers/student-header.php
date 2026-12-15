@@ -15,6 +15,7 @@ if (isset($mysqli) && !empty($_SESSION['user_id'])) {
 <header class="stu-header">
     <div class="stu-header-left">
         <label class="stu-menu-button" for="stu-drawer-toggle" aria-label="Open student navigation"><?php echo icon('menu', 'icon-md'); ?></label>
+        <label class="stu-collapse-button" for="stu-collapse-toggle" aria-label="Collapse student sidebar"><?php echo icon('chevron-right', 'icon-md'); ?></label>
         <nav class="stu-breadcrumb" aria-label="Breadcrumb">
             <span>Student Portal</span>
             <span aria-hidden="true"><?php echo icon('chevron-right', 'icon-sm'); ?></span>
