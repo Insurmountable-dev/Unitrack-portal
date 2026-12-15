@@ -1,0 +1,83 @@
+<?php
+require_once __DIR__ . '/../includes/auth_check.php';
+require_once __DIR__ . '/../config/database.php';
+
+$errors = [];
+
+if (!empty($_SESSION['user_id'])) {
+    header('Location: ' . $baseUrl . '/index.php');
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
+        $errors[] = 'Your session expired. Please refresh the page and try again.';
+    } else {
+        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+        $password = (string) ($_POST['password'] ?? '');
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+            $errors[] = 'Enter a valid email address and password.';
+        } else {
+            $statement = $mysqli->prepare(
+                'SELECT user_id, email, password, role FROM users WHERE email = ?'
+            );
+            $statement->bind_param('s', $email);
+            $statement->execute();
+            $result = $statement->get_result();
+            $user = $result->fetch_assoc();
+
+            if (!$user || !password_verify($password, $user['password'])) {
+                $errors[] = 'Invalid email address or password.';
+            } else {
+                session_regenerate_id(true);
+                $_SESSION['user_id'] = (int) $user['user_id'];
+                $_SESSION['email'] = $user['email'];
+                $_SESSION['role'] = $user['role'];
+                $_SESSION['flash_success'] = 'Welcome to UniTrack Portal.';
+
+                header('Location: ' . $baseUrl . '/index.php');
+                exit;
+            }
+        }
+    }
+}
+
+$pageTitle = 'Login';
+$bodyClass = 'auth-page';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/navbar.php';
+?>
+<main class="auth-layout">
+    <section class="auth-card">
+        <h1>Sign in</h1>
+        <p class="muted">Access your UniTrack account.</p>
+        <?php if (!empty($_SESSION['flash_success'])): ?>
+            <div class="alert alert-success">
+                <p><?php echo e($_SESSION['flash_success']); ?></p>
+            </div>
+            <?php unset($_SESSION['flash_success']); ?>
+        <?php endif; ?>
+        <?php if ($errors): ?>
+            <div class="alert alert-error">
+                <?php foreach ($errors as $error): ?>
+                    <p><?php echo e($error); ?></p>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+        <form method="post" action="login.php" class="form-stack">
+            <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" name="email" maxlength="150" required value="<?php echo e($_POST['email'] ?? ''); ?>">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" maxlength="255" required>
+            </div>
+            <button type="submit" class="button button-primary button-full">Sign in</button>
+        </form>
+        <p class="auth-switch">New student? <a href="register.php">Create an account</a></p>
+    </section>
+</main>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

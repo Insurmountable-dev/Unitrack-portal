@@ -1,0 +1,133 @@
+@media (max-width: 900px) {
+    .navbar-inner {
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero-panel {
+        max-width: 420px;
+    }
+
+    .feature-grid,
+    .stat-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-grid-four {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 180px 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .container,
+    .navbar-inner,
+    .footer-inner {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-user {
+        width: 100%;
+    }
+
+    .hero-inner {
+        min-height: auto;
+        padding: 42px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-actions,
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .button,
+    .form-actions .button {
+        width: 100%;
+    }
+
+    .feature-grid,
+    .stat-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-full {
+        grid-column: auto;
+    }
+
+    .auth-layout {
+        padding: 28px 14px;
+    }
+
+    .auth-card {
+        padding: 24px 18px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+
+    .dashboard-content {
+        padding: 22px 14px;
+    }
+
+    .page-heading,
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-grid-four,
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form .button,
+    .page-actions,
+    .delete-actions {
+        width: 100%;
+    }
+
+    .page-actions,
+    .delete-actions {
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        min-height: 110px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
