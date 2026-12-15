@@ -78,8 +78,8 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <table>
                     <thead>
                         <tr>
-                            <?php if ($_SESSION['role'] === 'admin'): ?><th>Student</th><?php endif; ?>
-                            <th>Subject</th><th>Message</th><th>Status</th><th>Submitted</th><th>Actions</th>
+                            <?php if ($_SESSION['role'] === 'admin'): ?><th scope="col">Student</th><?php endif; ?>
+                            <th scope="col">Subject</th><th scope="col">Message</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>

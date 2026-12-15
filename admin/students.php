@@ -216,7 +216,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <section class="panel">
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Registration</th><th>Name</th><th>Email</th><th>Gender</th><th>Programme</th><th>Actions</th></tr></thead>
+                        <thead><tr><th scope="col">Registration</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Gender</th><th scope="col">Programme</th><th scope="col">Actions</th></tr></thead>
                         <tbody>
                             <?php foreach ($students as $student): ?>
                                 <tr>
