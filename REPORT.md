@@ -2,13 +2,13 @@
 
 ## Student Details
 
-| Field | Details |
-|---|---|
-| Name | KEVIN NJOROGE KARIUKI |
-| Registration Number | C026-01-0966/2025 |
-| Project | UniTrack Portal |
-| Institution | Amani Highlands University |
-| Department | Department of Computer Science and Information Technology |
+| Field                      | Details                                                   |
+|---                         |  ---                                                      |
+| Name                       | KEVIN NJOROGE KARIUKI                                     |
+| Registration Number        | C026-01-0966/2025                                         |
+| Project                    | UniTrack Portal                                           |
+| Institution                | Amani Highlands University                                |
+| Department                 | Department of Computer Science and Information Technology |
 
 ---
 
@@ -353,48 +353,85 @@ The layout uses Flexbox, CSS Grid and `minmax()` to prevent overflow and support
 
 ## 9. Screenshots of Results
 
-The screenshots folder is located at:
+The actual screenshots are stored inside the `screenshots` folder.
 
-```text
-screenshots/
-```
+### 9.1 Public Homepage Screenshots
 
-At the time of report generation, the folder was present but empty. Insert actual screenshots from the running application before final submission.
+#### Figure 1: UniTrack public homepage
 
-Recommended screenshots:
+![UniTrack public homepage](screenshots/main-dashboard/1.Home-page.png)
 
-| Screenshot | Description |
-|---|---|
-| `1-xampp-services.png` | XAMPP Apache and MySQL running |
-| `2-project-folder.png` | UniTrack project directory in Visual Studio Code |
-| `3-phphmyadmin-database.png` | `unitrack_db` database in phpMyAdmin |
-| `4-database-tables.png` | Database tables and relationships |
-| `5-public-homepage.png` | Public UniTrack homepage |
-| `6-public-mobile.png` | Public homepage on mobile |
-| `7-registration.png` | Student registration form |
-| `8-login.png` | Login form |
-| `9-student-dashboard.png` | Student dashboard |
-| `10-student-profile.png` | Student profile page |
-| `11-student-profile-edit.png` | Student profile editing |
-| `12-admin-dashboard.png` | Administrator dashboard |
-| `13-student-management.png` | Student records management |
-| `14-student-view.png` | Individual student details |
-| `15-student-edit.png` | Student record editing |
-| `16-student-delete.png` | Student deletion confirmation |
-| `17-programmes.png` | Academic programme management |
-| `18-enquiries.png` | Student enquiry management |
-| `19-contact-form.png` | Public contact form |
-| `20-responsive-ipad.png` | Tablet/iPad responsive layout |
+#### Figure 2: About the department section
 
-Example screenshot format:
+![About department section](screenshots/main-dashboard/2.about-section.png)
 
-```markdown
-![UniTrack public homepage](screenshots/5-public-homepage.png)
+#### Figure 3: Academic programmes section
 
-**Figure 1:** UniTrack public homepage.
-```
+![Academic programmes section](screenshots/main-dashboard/3.Programmes-section.png)
 
-The screenshots should show actual application output and should not contain fictional or simulated results.
+#### Figure 4: Department contact section
+
+![Department contact section](screenshots/main-dashboard/4.contact-section.png)
+
+#### Figure 5: Public website footer
+
+![Public website footer](screenshots/main-dashboard/5.footer-section.png)
+
+### 9.2 Student Screenshots
+
+#### Figure 6: Student account creation
+
+![Student account creation](screenshots/student/1.create-account.png)
+
+#### Figure 7: Student account creation form
+
+![Student account creation form](screenshots/student/1.create-account-2.png)
+
+#### Figure 8: Student login page
+
+![Student login page](screenshots/student/2login.png)
+
+#### Figure 9: Student login screen
+
+![Student login screen](screenshots/student/3.student-login.png)
+
+#### Figure 10: Student dashboard
+
+![Student dashboard](screenshots/student/4.student-dashbard.png)
+
+#### Figure 11: Student personal information
+
+![Student personal information](screenshots/student/4student-personal-info.png)
+
+#### Figure 12: Student enquiry interface
+
+![Student enquiry interface](screenshots/student/1.student-enquiry.png)
+
+### 9.3 Administrator Screenshots
+
+#### Figure 13: Administrator login
+
+![Administrator login](screenshots/admin/1.admi-login.png)
+
+#### Figure 14: Administrator dashboard
+
+![Administrator dashboard](screenshots/admin/2.admin-dashboard.png)
+
+#### Figure 15: Administrator student records
+
+![Administrator student records](screenshots/admin/3.admin-student-records.png)
+
+#### Figure 16: Academic programme management
+
+![Academic programme management](screenshots/admin/4.admin-academic-programmes.png)
+
+#### Figure 17: Academic programme form
+
+![Academic programme form](screenshots/admin/5.admin-academi-program-form.png)
+
+#### Figure 18: Student academic programme information
+
+![Student academic programme information](screenshots/admin/student-academi-programme.png)
 
 ---
 
