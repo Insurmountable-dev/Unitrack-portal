@@ -130,7 +130,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Administration</p><h1>Student records</h1></div>
             <?php if (($_GET['action'] ?? '') !== 'add'): ?>
                 <a class="button button-primary" href="students.php?action=add">Register student</a>
@@ -147,7 +148,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div class="alert alert-error"><?php foreach ($errors as $error): ?><p><?php echo e($error); ?></p><?php endforeach; ?></div>
             <?php endif; ?>
             <section class="panel">
-                <div class="panel-heading"><h2>Register student manually</h2><a href="students.php">Back to records</a></div>
+                <div class="panel-header"><h2>Register student manually</h2><a href="students.php">Back to records</a></div>
                 <form method="post" action="students.php?action=add" class="form-grid">
                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                     <?php
@@ -231,7 +232,16 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-                            <?php if (!$students): ?><tr><td colspan="6">No student records found.</td></tr><?php endif; ?>
+                            <?php if (!$students): ?>
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <h3>No student records found</h3>
+                                            <p>Try another search or add a student record.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </div>

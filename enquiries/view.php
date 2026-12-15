@@ -39,7 +39,12 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <?php else: ?>
+            <?php require_once __DIR__ . '/../includes/app_topbar.php'; ?>
+        <?php endif; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Enquiry information</p><h1>Enquiry details</h1></div>
             <a class="button button-secondary" href="index.php">Back to enquiries</a>
         </div>

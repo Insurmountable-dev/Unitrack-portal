@@ -415,3 +415,32 @@ tbody tr:hover {
 .text-danger {
     color: var(--color-danger);
 }
+
+.badge-status {
+    min-height: var(--tap-target);
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: var(--space-3);
+}
+
+.search-form .form-group {
+    margin: 0;
+}
+
+.inline-status-form select {
+    min-height: var(--control-height);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    padding-inline: var(--space-2);
+    background: var(--color-surface);
+}
+
+.message-preview {
+    max-width: 420px;
+}

@@ -58,7 +58,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Confirm deletion</p><h1>Delete student record</h1></div>
         </div>
         <?php if ($errors): ?>

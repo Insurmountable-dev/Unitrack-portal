@@ -107,7 +107,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Academic administration</p><h1>Academic programmes</h1></div>
             <?php if ($action !== 'add' && $action !== 'edit' && $action !== 'delete'): ?>
                 <a class="button button-primary" href="index.php?action=add">Add programme</a>
@@ -124,7 +125,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
         <?php if ($action === 'add' || $action === 'edit'): ?>
             <section class="panel">
-                <div class="panel-heading">
+                <div class="panel-header">
                     <h2><?php echo $action === 'edit' ? 'Edit programme' : 'Add programme'; ?></h2>
                     <a href="index.php">Back to programmes</a>
                 </div>

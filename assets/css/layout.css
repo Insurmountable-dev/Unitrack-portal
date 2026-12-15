@@ -594,6 +594,17 @@
         padding: var(--space-6) var(--space-4);
     }
 
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form .button,
+    .inline-status-form,
+    .inline-status-form select,
+    .inline-status-form .button {
+        width: 100%;
+    }
+
     .footer-grid,
     .footer-bottom,
     .stat-grid,

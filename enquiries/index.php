@@ -53,7 +53,12 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php require_once __DIR__ . '/../includes/admin_topbar.php'; ?>
+        <?php else: ?>
+            <?php require_once __DIR__ . '/../includes/app_topbar.php'; ?>
+        <?php endif; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Student services</p><h1><?php echo $_SESSION['role'] === 'admin' ? 'Student enquiries' : 'My enquiries'; ?></h1></div>
             <?php if ($_SESSION['role'] === 'student'): ?>
                 <a class="button button-primary" href="submit.php">Submit enquiry</a>
@@ -109,7 +114,14 @@ require_once __DIR__ . '/../includes/navbar.php';
                             </tr>
                         <?php endforeach; ?>
                         <?php if (!$enquiries): ?>
-                            <tr><td colspan="<?php echo $_SESSION['role'] === 'admin' ? '6' : '5'; ?>">No enquiries found.</td></tr>
+                            <tr>
+                                <td colspan="<?php echo $_SESSION['role'] === 'admin' ? '6' : '5'; ?>">
+                                    <div class="empty-state">
+                                        <h3>No enquiries found</h3>
+                                        <p><?php echo $_SESSION['role'] === 'admin' ? 'Student enquiries will appear here when submitted.' : 'Department enquiries you submit will appear here.'; ?></p>
+                                    </div>
+                                </td>
+                            </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
