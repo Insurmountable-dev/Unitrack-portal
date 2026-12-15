@@ -127,9 +127,15 @@ require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
 ?>
 <main class="auth-layout">
-    <section class="auth-card auth-card-wide">
-        <h1>Create student account</h1>
-        <p class="muted">Register your UniTrack student profile.</p>
+    <section class="auth-card auth-card-wide" aria-labelledby="registration-heading">
+        <div class="page-header auth-card-header">
+            <div>
+                <p class="eyebrow">Student registration</p>
+                <h1 id="registration-heading">Create student account</h1>
+            </div>
+            <a class="button button-secondary" href="login.php">Back to login</a>
+        </div>
+        <p class="muted">Complete the fields below to register a student profile.</p>
         <?php if ($errors): ?>
             <div class="alert alert-error">
                 <?php foreach ($errors as $error): ?>
@@ -139,24 +145,32 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php endif; ?>
         <form method="post" action="register.php" class="form-grid">
             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+            <fieldset class="form-section form-group-full">
+                <legend>Account details</legend>
+                <div class="form-grid">
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="email" type="email" name="email" maxlength="150" required value="<?php echo e($form['email']); ?>">
             </div>
             <div class="form-group">
-                <label for="registration_number">Registration number</label>
+                <label for="registration_number">Registration number <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="registration_number" type="text" name="registration_number" maxlength="50" required value="<?php echo e($form['registration_number']); ?>">
             </div>
+                </div>
+            </fieldset>
+            <fieldset class="form-section form-group-full">
+                <legend>Personal information</legend>
+                <div class="form-grid">
             <div class="form-group">
-                <label for="first_name">First name</label>
+                <label for="first_name">First name <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="first_name" type="text" name="first_name" maxlength="100" required value="<?php echo e($form['first_name']); ?>">
             </div>
             <div class="form-group">
-                <label for="last_name">Last name</label>
+                <label for="last_name">Last name <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="last_name" type="text" name="last_name" maxlength="100" required value="<?php echo e($form['last_name']); ?>">
             </div>
             <div class="form-group">
-                <label for="gender">Gender</label>
+                <label for="gender">Gender <span class="required-mark" aria-hidden="true">*</span></label>
                 <select id="gender" name="gender" required>
                     <option value="">Select gender</option>
                     <?php foreach (['Male', 'Female', 'Other'] as $gender): ?>
@@ -180,6 +194,11 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <label for="address">Address</label>
                 <textarea id="address" name="address" maxlength="255" rows="3"><?php echo e($form['address']); ?></textarea>
             </div>
+                </div>
+            </fieldset>
+            <fieldset class="form-section form-group-full">
+                <legend>Academic programme and password</legend>
+                <div class="form-grid">
             <div class="form-group form-group-full">
                 <label for="programme_id">Academic programme</label>
                 <select id="programme_id" name="programme_id">
@@ -192,13 +211,15 @@ require_once __DIR__ . '/../includes/navbar.php';
                 </select>
             </div>
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="password" type="password" name="password" minlength="8" maxlength="255" required>
             </div>
             <div class="form-group">
-                <label for="confirm_password">Confirm password</label>
+                <label for="confirm_password">Confirm password <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="confirm_password" type="password" name="confirm_password" minlength="8" maxlength="255" required>
             </div>
+                </div>
+            </fieldset>
             <div class="form-actions form-group-full">
                 <button type="submit" class="button button-primary">Create account</button>
                 <a class="button button-secondary" href="login.php">Already have an account?</a>

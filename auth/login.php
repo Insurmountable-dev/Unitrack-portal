@@ -49,9 +49,19 @@ require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/navbar.php';
 ?>
 <main class="auth-layout">
-    <section class="auth-card">
-        <h1>Sign in</h1>
-        <p class="muted">Access your UniTrack account.</p>
+    <section class="auth-shell" aria-labelledby="login-heading">
+        <div class="auth-intro">
+            <p class="eyebrow">Student services</p>
+            <h2>Access UniTrack</h2>
+            <p>Sign in to view your profile, academic programme and department enquiries.</p>
+        </div>
+        <div class="auth-card">
+        <div class="page-header auth-card-header">
+            <div>
+                <p class="eyebrow">Secure portal login</p>
+                <h1 id="login-heading">Sign in</h1>
+            </div>
+        </div>
         <?php if (!empty($_SESSION['flash_success'])): ?>
             <div class="alert alert-success">
                 <p><?php echo e($_SESSION['flash_success']); ?></p>
@@ -68,16 +78,17 @@ require_once __DIR__ . '/../includes/navbar.php';
         <form method="post" action="login.php" class="form-stack">
             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
             <div class="form-group">
-                <label for="email">Email address</label>
+                <label for="email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="email" type="email" name="email" maxlength="150" required value="<?php echo e($_POST['email'] ?? ''); ?>">
             </div>
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="password" type="password" name="password" maxlength="255" required>
             </div>
             <button type="submit" class="button button-primary button-full">Sign in</button>
         </form>
         <p class="auth-switch">New student? <a href="register.php">Create an account</a></p>
+        </div>
     </section>
 </main>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
