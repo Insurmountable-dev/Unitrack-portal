@@ -8,6 +8,63 @@ $programmes = $mysqli->query(
      ORDER BY programme_name'
 )->fetch_all(MYSQLI_ASSOC);
 
+$contactErrors = [];
+$contactSuccess = '';
+$contactForm = [
+    'name' => '',
+    'email' => '',
+    'subject' => '',
+    'message' => ''
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['contact_form'] ?? '') === '1') {
+    if (!verify_csrf_token($_POST['csrf_token'] ?? null)) {
+        $contactErrors[] = 'Your session expired. Please refresh the page and try again.';
+    } else {
+        foreach ($contactForm as $field => $value) {
+            if (isset($_POST[$field])) {
+                $contactForm[$field] = trim((string) $_POST[$field]);
+            }
+        }
+
+        if ($contactForm['name'] === '' || strlen($contactForm['name']) > 150) {
+            $contactErrors[] = 'Enter your name.';
+        }
+        if (!filter_var($contactForm['email'], FILTER_VALIDATE_EMAIL) || strlen($contactForm['email']) > 150) {
+            $contactErrors[] = 'Enter a valid email address.';
+        }
+        if ($contactForm['subject'] === '' || strlen($contactForm['subject']) > 150) {
+            $contactErrors[] = 'Enter a subject.';
+        }
+        if ($contactForm['message'] === '' || strlen($contactForm['message']) > 5000) {
+            $contactErrors[] = 'Enter a message of up to 5000 characters.';
+        }
+
+        if (!$contactErrors) {
+            $statement = $mysqli->prepare(
+                'INSERT INTO contact_messages (name, email, subject, message)
+                 VALUES (?, ?, ?, ?)'
+            );
+            $statement->bind_param(
+                'ssss',
+                $contactForm['name'],
+                $contactForm['email'],
+                $contactForm['subject'],
+                $contactForm['message']
+            );
+            $statement->execute();
+
+            $contactSuccess = 'Your message has been received. The department will review it.';
+            $contactForm = [
+                'name' => '',
+                'email' => '',
+                'subject' => '',
+                'message' => ''
+            ];
+        }
+    }
+}
+
 $pageTitle = 'University Student Information Management';
 $bodyClass = 'home-page';
 require_once __DIR__ . '/includes/header.php';
@@ -138,30 +195,69 @@ require_once __DIR__ . '/includes/navbar.php';
     </section>
 
     <section class="public-section contact-section" id="contact">
-        <div class="container contact-grid">
-            <div>
-                <p class="eyebrow">Contact the department</p>
-                <h2>How can we help?</h2>
-                <p>Use the department contact information below or sign in to submit a student enquiry.</p>
+        <div class="container">
+            <div class="section-heading contact-heading">
+                <div>
+                    <p class="eyebrow">Contact the department</p>
+                    <h2>How can we help?</h2>
+                </div>
+                <p>Send a message or use the department contact details below.</p>
             </div>
-            <dl class="contact-details">
-                <div>
-                    <dt>Email</dt>
-                    <dd><?php echo icon('mail', 'icon-sm'); ?> <?php echo e($siteConfig['email']); ?></dd>
-                </div>
-                <div>
-                    <dt>Phone</dt>
-                    <dd><?php echo icon('phone', 'icon-sm'); ?> <?php echo e($siteConfig['phone']); ?></dd>
-                </div>
-                <div>
-                    <dt>Address</dt>
-                    <dd><?php echo icon('map-pin', 'icon-sm'); ?> <?php echo e($siteConfig['address']); ?></dd>
-                </div>
-                <div>
-                    <dt>Office hours</dt>
-                    <dd><?php echo icon('clock', 'icon-sm'); ?> <?php echo e($siteConfig['office_hours']); ?></dd>
-                </div>
-            </dl>
+            <div class="contact-grid">
+                <form method="post" action="#contact" class="contact-form">
+                    <input type="hidden" name="contact_form" value="1">
+                    <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                    <?php if ($contactSuccess): ?>
+                        <div class="alert alert-success"><p><?php echo e($contactSuccess); ?></p></div>
+                    <?php endif; ?>
+                    <?php if ($contactErrors): ?>
+                        <div class="alert alert-danger">
+                            <?php foreach ($contactErrors as $error): ?>
+                                <p><?php echo e($error); ?></p>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                    <div class="contact-form-grid">
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input id="contact-name" type="text" name="name" maxlength="150" required value="<?php echo e($contactForm['name']); ?>">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input id="contact-email" type="email" name="email" maxlength="150" required value="<?php echo e($contactForm['email']); ?>">
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="contact-subject">Subject</label>
+                            <input id="contact-subject" type="text" name="subject" maxlength="150" required value="<?php echo e($contactForm['subject']); ?>">
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" maxlength="5000" rows="5" required><?php echo e($contactForm['message']); ?></textarea>
+                        </div>
+                        <div class="form-actions form-group-full">
+                            <button type="submit" class="button button-primary"><?php echo icon('message-square', 'icon-sm'); ?> Send message</button>
+                        </div>
+                    </div>
+                </form>
+                <dl class="contact-details">
+                    <div>
+                        <dt>Email</dt>
+                        <dd><?php echo icon('mail', 'icon-sm'); ?> <?php echo e($siteConfig['email']); ?></dd>
+                    </div>
+                    <div>
+                        <dt>Phone</dt>
+                        <dd><?php echo icon('phone', 'icon-sm'); ?> <?php echo e($siteConfig['phone']); ?></dd>
+                    </div>
+                    <div>
+                        <dt>Address</dt>
+                        <dd><?php echo icon('map-pin', 'icon-sm'); ?> <?php echo e($siteConfig['address']); ?></dd>
+                    </div>
+                    <div>
+                        <dt>Office hours</dt>
+                        <dd><?php echo icon('clock', 'icon-sm'); ?> <?php echo e($siteConfig['office_hours']); ?></dd>
+                    </div>
+                </dl>
+            </div>
         </div>
     </section>
 </main>
