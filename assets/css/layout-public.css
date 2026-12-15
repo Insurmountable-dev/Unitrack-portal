@@ -530,6 +530,20 @@
     }
 }
 
+@media (min-width: 641px) and (max-width: 900px) {
+    .hero-grid {
+        min-height: 420px;
+    }
+
+    .contact-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pub-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 640px) {
     .pub-container {
         width: calc(100% - (var(--space-4) * 2));

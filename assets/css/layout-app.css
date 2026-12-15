@@ -523,9 +523,40 @@
     font-size: var(--font-size-small);
 }
 
+@media (min-width: 901px) and (max-width: 1100px) {
+    .dashboard-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .stu-sidebar,
+    .adm-sidebar {
+        width: 220px;
+    }
+
+    .dashboard-content {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .stat-grid,
+    .stat-grid-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .details-grid,
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 900px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
+    }
+
+    .dashboard-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
     }
 
     .stu-header,

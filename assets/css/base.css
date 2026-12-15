@@ -9,6 +9,33 @@ html {
     scroll-behavior: smooth;
 }
 
+body,
+main,
+.dashboard-layout,
+.dashboard-content,
+.public-main,
+.auth-layout {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+main,
+.dashboard-layout,
+.dashboard-content {
+    min-width: 0;
+}
+
+table,
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
 img,
 svg {
     max-width: 100%;
