@@ -28,6 +28,7 @@ $bodyClass = $area . '-page';
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/layout-auth.css">
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/layout-app.css">
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/components.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>/assets/css/responsive.css">
 </head>
 <body class="<?php echo e($bodyClass); ?>">
 <?php

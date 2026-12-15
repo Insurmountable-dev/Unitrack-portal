@@ -16,13 +16,13 @@
     --color-backdrop: rgba(43, 29, 21, 0.45);
 
     --font-family: Inter, "Segoe UI", Arial, sans-serif;
-    --font-size-body: 15px;
-    --font-size-small: 13px;
-    --font-size-label: 13px;
-    --font-size-button: 14px;
-    --font-size-card: 18px;
-    --font-size-section: 22px;
-    --font-size-page: 30px;
+    --font-size-body: clamp(0.875rem, 1vw, 0.9375rem);
+    --font-size-small: clamp(0.75rem, 0.9vw, 0.8125rem);
+    --font-size-label: clamp(0.75rem, 0.9vw, 0.875rem);
+    --font-size-button: clamp(0.8125rem, 1vw, 0.875rem);
+    --font-size-card: clamp(1rem, 1.3vw, 1.125rem);
+    --font-size-section: clamp(1.15rem, 1.8vw, 1.5rem);
+    --font-size-page: clamp(1.5rem, 2.5vw, 2rem);
     --line-height-body: 1.55;
 
     --space-1: 4px;
