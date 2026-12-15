@@ -28,7 +28,7 @@ The project uses procedural PHP, HTML5, CSS3, MySQL and XAMPP. It does not use J
 ## Project overview
 
 UniTrack Portal supports:
-
+ 
 - Student registration and account authentication
 - Administrator and student role separation
 - Student profile management
