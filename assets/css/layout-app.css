@@ -492,6 +492,8 @@
     .student-actions {
         min-width: 0;
         justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
     }
 
     .dashboard-content {

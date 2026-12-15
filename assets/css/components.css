@@ -386,16 +386,19 @@ tbody tr:hover {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .student-actions {
-    min-width: 210px;
+    min-width: 240px;
+    justify-content: flex-start;
+    white-space: nowrap;
 }
 
 .action-link {
     min-height: var(--tap-target);
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: var(--space-1);
     border-radius: var(--radius-control);
