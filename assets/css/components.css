@@ -200,22 +200,63 @@
     background: var(--color-surface);
 }
 
+.stat-card {
+    position: relative;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--color-gold);
+    content: "";
+}
+
 .stat-card span {
     color: var(--color-secondary-text);
     font-size: var(--font-size-small);
     font-weight: 600;
+    line-height: 1.35;
 }
 
 .stat-card strong {
     display: block;
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
     color: var(--color-espresso);
     font-size: var(--font-size-page);
+    line-height: 1;
+}
+
+.student-stat-grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+}
+
+.student-stat-card {
+    min-height: 120px;
+}
+
+.student-stat-registration {
+    align-items: flex-start;
+}
+
+.student-stat-registration .stat-registration-value {
+    max-width: 100%;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
 .stat-card-flex {
     min-height: 112px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);

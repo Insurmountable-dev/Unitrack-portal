@@ -57,15 +57,15 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php endif; ?>
 
         <div class="stat-grid student-stat-grid">
-            <article class="stat-card">
+            <article class="stat-card student-stat-card student-stat-registration">
                 <span>Registration number</span>
-                <strong class="stat-text"><?php echo e($student['registration_number']); ?></strong>
+                <strong class="stat-registration-value"><?php echo e($student['registration_number']); ?></strong>
             </article>
-            <article class="stat-card">
+            <article class="stat-card student-stat-card">
                 <span>Total enquiries</span>
                 <strong><?php echo $enquiryCount; ?></strong>
             </article>
-            <article class="stat-card">
+            <article class="stat-card student-stat-card">
                 <span>Pending enquiries</span>
                 <strong><?php echo $pendingCount; ?></strong>
             </article>

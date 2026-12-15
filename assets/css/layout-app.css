@@ -543,6 +543,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .student-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-stat-registration {
+        grid-column: 1 / -1;
+    }
+
     .dashboard-content > .app-footer {
         width: calc(100% + (var(--space-4) * 2));
         margin-right: calc(var(--space-4) * -1);
@@ -590,6 +598,7 @@
 
     .stat-card-flex {
         min-height: 96px;
+        padding: var(--space-4);
     }
 
     .student-actions {
@@ -621,6 +630,14 @@
 
     .student-programme-panel .account-summary {
         grid-template-columns: 1fr;
+    }
+
+    .student-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-stat-registration {
+        grid-column: 1;
     }
 
     .form-group-full,
