@@ -363,6 +363,35 @@ tbody tr:hover {
     border-color: var(--color-danger);
 }
 
+.programme-code,
+.feature-label {
+    color: var(--color-institutional-blue);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.programme-card p {
+    color: var(--color-secondary-text);
+}
+
+.programme-card h3 {
+    min-height: 48px;
+}
+
+.programme-duration {
+    color: var(--color-text) !important;
+    font-weight: 600;
+}
+
+.text-link {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+}
+
 .text-danger,
 .muted {
     color: var(--color-secondary-text);
