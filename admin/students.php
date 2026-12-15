@@ -130,10 +130,11 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Administration</p><h1>Student records</h1></div>
             <?php if (($_GET['action'] ?? '') !== 'add'): ?>
-                <a class="button button-primary" href="students.php?action=add">Register student</a>
+                <a class="button button-primary" href="students.php?action=add"><?php echo icon('plus', 'icon-sm'); ?> Register student</a>
             <?php endif; ?>
         </div>
 
@@ -147,7 +148,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div class="alert alert-error"><?php foreach ($errors as $error): ?><p><?php echo e($error); ?></p><?php endforeach; ?></div>
             <?php endif; ?>
             <section class="panel">
-                <div class="panel-heading"><h2>Register student manually</h2><a href="students.php">Back to records</a></div>
+                <div class="panel-header"><h2>Register student manually</h2><a href="students.php">Back to records</a></div>
                 <form method="post" action="students.php?action=add" class="form-grid">
                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                     <?php
@@ -195,7 +196,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         </select>
                     </div>
                     <div class="form-actions form-group-full">
-                        <button type="submit" class="button button-primary">Register student</button>
+                        <button type="submit" class="button button-primary"><?php echo icon('plus', 'icon-sm'); ?> Register student</button>
                         <a class="button button-secondary" href="students.php">Cancel</a>
                     </div>
                 </form>
@@ -207,7 +208,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <label for="search">Search by name, registration number or email</label>
                         <input id="search" type="search" name="search" value="<?php echo e($search); ?>" placeholder="Enter search term">
                     </div>
-                    <button type="submit" class="button button-primary">Search</button>
+                    <button type="submit" class="button button-primary"><?php echo icon('search', 'icon-sm'); ?> Search</button>
                     <?php if ($search !== ''): ?><a class="button button-secondary" href="students.php">Clear</a><?php endif; ?>
                 </form>
             </section>
@@ -215,7 +216,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             <section class="panel">
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>Registration</th><th>Name</th><th>Email</th><th>Gender</th><th>Programme</th><th>Actions</th></tr></thead>
+                        <thead><tr><th scope="col">Registration</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Gender</th><th scope="col">Programme</th><th scope="col">Actions</th></tr></thead>
                         <tbody>
                             <?php foreach ($students as $student): ?>
                                 <tr>
@@ -224,19 +225,28 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     <td><?php echo e($student['email']); ?></td>
                                     <td><?php echo e($student['gender']); ?></td>
                                     <td><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></td>
-                                    <td class="table-actions">
-                                        <a href="../records/view.php?id=<?php echo (int) $student['student_id']; ?>">View</a>
-                                        <a href="../records/edit.php?id=<?php echo (int) $student['student_id']; ?>">Edit</a>
-                                        <a class="text-danger" href="../records/delete.php?id=<?php echo (int) $student['student_id']; ?>">Delete</a>
+                                    <td class="student-actions">
+                                        <a class="action-link" href="../records/view.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="View <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('eye', 'icon-sm'); ?> View</a>
+                                        <a class="action-link" href="../records/edit.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="Edit <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('pencil', 'icon-sm'); ?> Edit</a>
+                                        <a class="action-link action-link-danger" href="../records/delete.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="Delete <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('trash-2', 'icon-sm'); ?> Delete</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-                            <?php if (!$students): ?><tr><td colspan="6">No student records found.</td></tr><?php endif; ?>
+                            <?php if (!$students): ?>
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <h3>No student records found</h3>
+                                            <p>Try another search or add a student record.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
             </section>
         <?php endif; ?>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -39,9 +39,14 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <?php else: ?>
+            <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
+        <?php endif; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Enquiry information</p><h1>Enquiry details</h1></div>
-            <a class="button button-secondary" href="index.php">Back to enquiries</a>
+            <a class="button button-secondary" href="index.php"><?php echo icon('chevron-right', 'icon-sm'); ?> Back to enquiries</a>
         </div>
         <section class="panel">
             <?php if ($enquiry): ?>
@@ -58,6 +63,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="muted">Enquiry not found or it does not belong to your account.</p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

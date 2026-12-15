@@ -1,133 +1,340 @@
-@media (max-width: 900px) {
-    .navbar-inner {
-        min-height: auto;
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 14px 0;
-    }
-
-    .nav-links {
-        width: 100%;
-        flex-wrap: wrap;
-    }
-
-    .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .hero-panel {
-        max-width: 420px;
-    }
-
-    .feature-grid,
-    .stat-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .stat-grid-four {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .dashboard-layout {
-        grid-template-columns: 180px 1fr;
-    }
+html,
+body,
+#root {
+    width: 100%;
+    max-width: 100%;
 }
 
-@media (max-width: 640px) {
-    .container,
-    .navbar-inner,
-    .footer-inner {
-        width: min(100% - 28px, 1120px);
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+.public-page,
+.auth-page,
+.student-page,
+.admin-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 320px;
+}
+
+.public-page main,
+.auth-page main,
+.student-page main,
+.admin-page main,
+.dashboard-layout,
+.dashboard-content,
+.table-wrap,
+.panel,
+.auth-card,
+.auth-shell {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-content {
+    width: 100%;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap table {
+    min-width: 680px;
+}
+
+.student-actions,
+.table-actions,
+.inline-status-form,
+.form-actions,
+.page-actions,
+.page-header,
+.panel-header,
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-form input,
+.adm-search input,
+.pub-button,
+.button {
+    max-width: 100%;
+}
+
+.pub-brand-copy strong,
+.pub-brand-copy span,
+.adm-name,
+.stu-name,
+.stu-sidebar-brand strong,
+.stu-sidebar-brand span,
+.adm-sidebar-brand strong,
+.adm-sidebar-brand span,
+.stu-sidebar-user strong,
+.adm-sidebar-user strong,
+td,
+dd,
+.muted,
+.contact-details dd {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.student-stat-registration .stat-registration-value,
+.adm-sidebar-count,
+th,
+.status,
+.badge {
+    white-space: nowrap;
+}
+
+@media (max-width: 374px) {
+    .pub-container,
+    .public-page .container,
+    .auth-header-inner {
+        width: calc(100% - 24px);
     }
 
-    .nav-links {
-        gap: 10px;
+    .pub-brand-copy strong {
+        max-width: 150px;
+        font-size: 13px;
     }
 
-    .nav-user {
-        width: 100%;
+    .pub-brand-mark,
+    .auth-brand-mark {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
     }
 
-    .hero-inner {
-        min-height: auto;
-        padding: 42px 0;
-    }
-
-    .hero h1 {
-        font-size: 36px;
+    .hero-grid,
+    .public-section,
+    .auth-layout,
+    .dashboard-content {
+        padding-inline: 12px;
     }
 
     .hero-actions,
-    .form-actions {
+    .page-header,
+    .panel-header,
+    .form-actions,
+    .page-actions,
+    .section-heading {
+        align-items: stretch;
         flex-direction: column;
     }
 
     .hero-actions .button,
-    .form-actions .button {
+    .page-header .button,
+    .form-actions .button,
+    .page-actions .button,
+    .section-heading .button {
         width: 100%;
     }
 
-    .feature-grid,
     .stat-grid,
-    .form-grid {
+    .stat-grid-four,
+    .feature-grid,
+    .programmes-grid,
+    .details-grid,
+    .form-grid,
+    .contact-details,
+    .contact-form-grid,
+    .student-stat-grid,
+    .student-programme-panel .account-summary {
         grid-template-columns: 1fr;
     }
 
-    .form-group-full {
-        grid-column: auto;
+    .student-stat-registration {
+        grid-column: 1;
     }
 
-    .auth-layout {
-        padding: 28px 14px;
+    .student-actions {
+        width: 240px;
     }
 
-    .auth-card {
-        padding: 24px 18px;
+    .table-wrap table {
+        min-width: 620px;
     }
 
+    .adm-header,
+    .stu-header {
+        padding-inline: 12px;
+    }
+}
+
+@media (min-width: 375px) and (max-width: 575px) {
+    .stat-grid,
+    .stat-grid-four,
+    .feature-grid,
+    .programmes-grid,
+    .details-grid,
+    .form-grid,
+    .contact-details,
+    .contact-form-grid,
+    .student-stat-grid,
+    .student-programme-panel .account-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .student-stat-registration {
+        grid-column: 1;
+    }
+
+    .page-header,
+    .panel-header,
+    .form-actions,
+    .page-actions,
+    .section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .page-header .button,
+    .form-actions .button,
+    .page-actions .button,
+    .section-heading .button {
+        width: 100%;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .stat-grid,
+    .stat-grid-four,
+    .feature-grid,
+    .programmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-stat-registration {
+        grid-column: 1 / -1;
+    }
+
+    .details-grid,
+    .form-grid,
+    .contact-details,
+    .contact-form-grid,
+    .student-programme-panel .account-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
     }
 
-    .sidebar {
-        min-height: auto;
+    .dashboard-content {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .stat-grid,
+    .stat-grid-four,
+    .feature-grid,
+    .programmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .details-grid,
+    .contact-form-grid,
+    .student-programme-panel .account-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .details-grid,
+    .form-grid,
+    .auth-card .form-grid,
+    .auth-card .form-section .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-stat-registration {
+        grid-column: 1 / -1;
+    }
+
+    .pub-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .dashboard-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
     }
 
     .dashboard-content {
-        padding: 22px 14px;
+        padding: 28px 24px;
     }
 
-    .page-heading,
-    .panel-heading {
-        align-items: flex-start;
-        flex-direction: column;
+    .stu-sidebar,
+    .adm-sidebar {
+        width: 220px;
     }
 
-    .details-grid {
-        grid-template-columns: 1fr;
-    }
-
+    .stat-grid,
     .stat-grid-four,
-    .search-form {
-        grid-template-columns: 1fr;
+    .feature-grid,
+    .programmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .search-form .button,
-    .page-actions,
-    .delete-actions {
-        width: 100%;
+    .contact-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .stat-grid,
+    .stat-grid-four,
+    .feature-grid,
+    .programmes-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .page-actions,
-    .delete-actions {
-        flex-direction: column;
+    .contact-details {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .footer-inner {
-        min-height: 110px;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
+    .student-stat-grid {
+        grid-template-columns: 1.35fr 1fr 1fr;
+    }
+
+    .dashboard-content {
+        max-width: 1600px;
+        margin-inline: auto;
+    }
+}
+
+@media (min-width: 1920px) {
+    .dashboard-content,
+    .pub-container,
+    .public-page .container,
+    .auth-header-inner,
+    .auth-layout {
+        max-width: 1600px;
     }
 }

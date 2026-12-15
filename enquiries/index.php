@@ -53,10 +53,15 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <?php else: ?>
+            <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
+        <?php endif; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Student services</p><h1><?php echo $_SESSION['role'] === 'admin' ? 'Student enquiries' : 'My enquiries'; ?></h1></div>
             <?php if ($_SESSION['role'] === 'student'): ?>
-                <a class="button button-primary" href="submit.php">Submit enquiry</a>
+                <a class="button button-primary" href="submit.php"><?php echo icon('plus', 'icon-sm'); ?> Submit enquiry</a>
             <?php endif; ?>
         </div>
 
@@ -73,8 +78,8 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <table>
                     <thead>
                         <tr>
-                            <?php if ($_SESSION['role'] === 'admin'): ?><th>Student</th><?php endif; ?>
-                            <th>Subject</th><th>Message</th><th>Status</th><th>Submitted</th><th>Actions</th>
+                            <?php if ($_SESSION['role'] === 'admin'): ?><th scope="col">Student</th><?php endif; ?>
+                            <th scope="col">Subject</th><th scope="col">Message</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -91,7 +96,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                 <td><span class="status status-<?php echo e(strtolower(str_replace(' ', '-', $enquiry['status']))); ?>"><?php echo e($enquiry['status']); ?></span></td>
                                 <td><?php echo e(date('d M Y', strtotime($enquiry['created_at']))); ?></td>
                                 <td>
-                                    <a href="view.php?id=<?php echo (int) $enquiry['enquiry_id']; ?>">View</a>
+                                    <a class="action-link" href="view.php?id=<?php echo (int) $enquiry['enquiry_id']; ?>" aria-label="View enquiry"><?php echo icon('eye', 'icon-sm'); ?> View</a>
                                     <?php if ($_SESSION['role'] === 'admin'): ?>
                                         <form method="post" action="index.php" class="inline-status-form">
                                             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
@@ -102,19 +107,26 @@ require_once __DIR__ . '/../includes/navbar.php';
                                                     <option value="<?php echo e($status); ?>" <?php echo $enquiry['status'] === $status ? 'selected' : ''; ?>><?php echo e($status); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
-                                            <button type="submit" class="button button-secondary">Update</button>
+                                            <button type="submit" class="button button-secondary"><?php echo icon('circle-check', 'icon-sm'); ?> Update</button>
                                         </form>
                                     <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
                         <?php if (!$enquiries): ?>
-                            <tr><td colspan="<?php echo $_SESSION['role'] === 'admin' ? '6' : '5'; ?>">No enquiries found.</td></tr>
+                            <tr>
+                                <td colspan="<?php echo $_SESSION['role'] === 'admin' ? '6' : '5'; ?>">
+                                    <div class="empty-state">
+                                        <h3>No enquiries found</h3>
+                                        <p><?php echo $_SESSION['role'] === 'admin' ? 'Student enquiries will appear here when submitted.' : 'Department enquiries you submit will appear here.'; ?></p>
+                                    </div>
+                                </td>
+                            </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
             </div>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

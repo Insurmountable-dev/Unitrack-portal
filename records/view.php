@@ -26,11 +26,12 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Student record</p><h1>Individual student information</h1></div>
             <div class="page-actions">
-                <a class="button button-primary" href="edit.php?id=<?php echo (int) $studentId; ?>">Edit</a>
-                <a class="button button-secondary" href="../admin/students.php">Back</a>
+                <a class="button button-primary" href="edit.php?id=<?php echo (int) $studentId; ?>"><?php echo icon('pencil', 'icon-sm'); ?> Edit</a>
+                <a class="button button-secondary" href="../admin/students.php"><?php echo icon('chevron-right', 'icon-sm'); ?> Back</a>
             </div>
         </div>
         <section class="panel">
@@ -45,12 +46,12 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <div><dt>County</dt><dd><?php echo e($student['county'] ?: 'Not provided'); ?></dd></div>
                     <div><dt>Address</dt><dd><?php echo e($student['address'] ?: 'Not provided'); ?></dd></div>
                     <div><dt>Programme</dt><dd><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></dd></div>
-                    <div><dt>Programme code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
+                    <div><dt>Course code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
                 </dl>
             <?php else: ?>
                 <p class="muted">Student record not found.</p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -40,12 +40,13 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
+        <div class="page-header">
             <div>
                 <p class="eyebrow">Student portal</p>
-                <h1>Welcome, <?php echo e($student['first_name']); ?></h1>
+                <h1>Welcome back, <?php echo e($student['first_name']); ?></h1>
             </div>
-            <a class="button button-primary" href="edit-profile.php">Edit profile</a>
+            <a class="button button-primary" href="edit-profile.php"><?php echo icon('pencil', 'icon-sm'); ?> Edit profile</a>
         </div>
 
         <?php if (!empty($_SESSION['flash_success'])): ?>
@@ -55,36 +56,51 @@ require_once __DIR__ . '/../includes/navbar.php';
             <?php unset($_SESSION['flash_success']); ?>
         <?php endif; ?>
 
-        <div class="stat-grid">
-            <article class="stat-card">
+        <div class="stat-grid student-stat-grid">
+            <article class="stat-card student-stat-card student-stat-registration">
                 <span>Registration number</span>
-                <strong class="stat-text"><?php echo e($student['registration_number']); ?></strong>
+                <strong class="stat-registration-value"><?php echo e($student['registration_number']); ?></strong>
             </article>
-            <article class="stat-card">
+            <article class="stat-card student-stat-card">
                 <span>Total enquiries</span>
                 <strong><?php echo $enquiryCount; ?></strong>
             </article>
-            <article class="stat-card">
+            <article class="stat-card student-stat-card">
                 <span>Pending enquiries</span>
                 <strong><?php echo $pendingCount; ?></strong>
             </article>
         </div>
 
-        <section class="panel">
-            <div class="panel-heading">
+        <section class="panel student-programme-panel">
+            <div class="panel-header">
                 <h2>Academic programme</h2>
                 <a href="../programmes/view.php">View programme</a>
             </div>
             <?php if ($student['programme_name']): ?>
-                <p><strong><?php echo e($student['programme_name']); ?></strong></p>
-                <p class="muted"><?php echo e($student['programme_code'] . ' - ' . $student['duration']); ?></p>
+                <div class="account-summary">
+                    <div>
+                        <span class="detail-label">Programme</span>
+                        <strong><?php echo e($student['programme_name']); ?></strong>
+                    </div>
+                    <div>
+                        <span class="detail-label">Course code</span>
+                        <strong><?php echo e($student['programme_code']); ?></strong>
+                    </div>
+                    <div>
+                        <span class="detail-label">Duration</span>
+                        <strong><?php echo e($student['duration']); ?></strong>
+                    </div>
+                </div>
             <?php else: ?>
-                <p class="muted">No academic programme has been assigned.</p>
+                <div class="empty-state">
+                    <h3>No programme assigned</h3>
+                    <p>Your academic programme information will appear here when it is assigned.</p>
+                </div>
             <?php endif; ?>
         </section>
 
-        <section class="panel">
-            <div class="panel-heading">
+        <section class="panel student-enquiries-panel">
+            <div class="panel-header">
                 <h2>Recent enquiries</h2>
                 <a href="../enquiries/index.php">View all</a>
             </div>
@@ -93,9 +109,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <table>
                         <thead>
                             <tr>
-                                <th>Subject</th>
-                                <th>Status</th>
-                                <th>Submitted</th>
+                                <th scope="col">Subject</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Submitted</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -110,9 +126,13 @@ require_once __DIR__ . '/../includes/navbar.php';
                     </table>
                 </div>
             <?php else: ?>
-                <p class="muted">You have not submitted any enquiries.</p>
+                <div class="empty-state">
+                    <h3>No enquiries submitted</h3>
+                    <p>Department questions and requests you submit will appear here.</p>
+                    <a class="button button-secondary" href="../enquiries/submit.php"><?php echo icon('message-square', 'icon-sm'); ?> Submit an enquiry</a>
+                </div>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

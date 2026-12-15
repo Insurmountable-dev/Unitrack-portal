@@ -18,12 +18,13 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
+        <div class="page-header">
             <div>
                 <p class="eyebrow">Student profile</p>
                 <h1>Personal information</h1>
             </div>
-            <a class="button button-primary" href="edit-profile.php">Edit profile</a>
+            <a class="button button-primary" href="edit-profile.php"><?php echo icon('pencil', 'icon-sm'); ?> Edit profile</a>
         </div>
 
         <section class="panel">
@@ -37,9 +38,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div><dt>County</dt><dd><?php echo e($student['county'] ?: 'Not provided'); ?></dd></div>
                 <div><dt>Address</dt><dd><?php echo e($student['address'] ?: 'Not provided'); ?></dd></div>
                 <div><dt>Programme</dt><dd><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></dd></div>
-                <div><dt>Programme code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
+                <div><dt>Course code</dt><dd><?php echo e($student['programme_code'] ?: 'Not assigned'); ?></dd></div>
             </dl>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

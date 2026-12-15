@@ -37,22 +37,27 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <?php else: ?>
+            <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
+        <?php endif; ?>
+        <div class="page-header">
             <div>
                 <p class="eyebrow">Academic information</p>
                 <h1>Academic programme</h1>
             </div>
             <?php if ($_SESSION['role'] === 'student'): ?>
-                <a class="button button-secondary" href="../student/dashboard.php">Student dashboard</a>
+                <a class="button button-secondary" href="../student/dashboard.php"><?php echo icon('layout-dashboard', 'icon-sm'); ?> Student dashboard</a>
             <?php else: ?>
-                <a class="button button-secondary" href="index.php">All programmes</a>
+                <a class="button button-secondary" href="index.php"><?php echo icon('book-open', 'icon-sm'); ?> All programmes</a>
             <?php endif; ?>
         </div>
         <section class="panel">
             <?php if ($programme): ?>
                 <dl class="details-grid">
+                    <div><dt>Course code</dt><dd><strong><?php echo e($programme['programme_code']); ?></strong></dd></div>
                     <div><dt>Programme</dt><dd><?php echo e($programme['programme_name']); ?></dd></div>
-                    <div><dt>Programme code</dt><dd><?php echo e($programme['programme_code']); ?></dd></div>
                     <div><dt>Duration</dt><dd><?php echo e($programme['duration']); ?></dd></div>
                     <div class="details-full"><dt>Description</dt><dd><?php echo e($programme['description'] ?: 'No description available.'); ?></dd></div>
                 </dl>
@@ -60,6 +65,6 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="muted"><?php echo $_SESSION['role'] === 'student' ? 'No academic programme has been assigned to your profile.' : 'Programme not found.'; ?></p>
             <?php endif; ?>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -131,7 +131,8 @@ require_once __DIR__ . '/../includes/navbar.php';
 <main class="dashboard-layout">
     <?php require_once __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-content">
-        <div class="page-heading">
+        <?php require_once __DIR__ . '/../includes/headers/admin-header.php'; ?>
+        <div class="page-header">
             <div><p class="eyebrow">Student record</p><h1>Edit student information</h1></div>
             <a class="button button-secondary" href="view.php?id=<?php echo (int) $studentId; ?>">Cancel</a>
         </div>
@@ -167,11 +168,11 @@ require_once __DIR__ . '/../includes/navbar.php';
                     </select>
                 </div>
                 <div class="form-actions form-group-full">
-                    <button type="submit" class="button button-primary">Save changes</button>
+                    <button type="submit" class="button button-primary"><?php echo icon('circle-check', 'icon-sm'); ?> Save changes</button>
                     <a class="button button-secondary" href="view.php?id=<?php echo (int) $studentId; ?>">Cancel</a>
                 </div>
             </form>
         </section>
+        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
     </section>
 </main>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
