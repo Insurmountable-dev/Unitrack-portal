@@ -485,6 +485,15 @@
         flex-direction: column;
     }
 
+    .stat-card-flex {
+        min-height: 96px;
+    }
+
+    .student-actions {
+        min-width: 0;
+        justify-content: flex-start;
+    }
+
     .dashboard-content {
         padding: var(--space-4) var(--space-3);
     }

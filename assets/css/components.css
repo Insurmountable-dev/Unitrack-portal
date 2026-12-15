@@ -162,6 +162,24 @@
     font-size: var(--font-size-page);
 }
 
+.stat-card-flex {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.stat-card-flex span {
+    max-width: 120px;
+    line-height: 1.35;
+}
+
+.stat-card-flex strong {
+    flex: 0 0 auto;
+    margin-top: 0;
+}
+
 .form-stack,
 .form-grid {
     display: grid;
@@ -347,11 +365,16 @@ tbody tr:hover {
 }
 
 .table-actions,
+.student-actions,
 .inline-status-form {
     display: flex;
     align-items: center;
     gap: var(--space-2);
     flex-wrap: wrap;
+}
+
+.student-actions {
+    min-width: 210px;
 }
 
 .action-link {

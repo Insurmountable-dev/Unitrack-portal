@@ -225,7 +225,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     <td><?php echo e($student['email']); ?></td>
                                     <td><?php echo e($student['gender']); ?></td>
                                     <td><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></td>
-                                    <td class="table-actions">
+                                    <td class="student-actions">
                                         <a class="action-link" href="../records/view.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="View <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('eye', 'icon-sm'); ?> View</a>
                                         <a class="action-link" href="../records/edit.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="Edit <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('pencil', 'icon-sm'); ?> Edit</a>
                                         <a class="action-link action-link-danger" href="../records/delete.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="Delete <?php echo e($student['first_name'] . ' ' . $student['last_name']); ?>"><?php echo icon('trash-2', 'icon-sm'); ?> Delete</a>

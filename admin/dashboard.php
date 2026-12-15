@@ -45,10 +45,22 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php endif; ?>
 
         <div class="stat-grid stat-grid-four">
-            <article class="stat-card"><span>Registered students</span><strong><?php echo $studentCount; ?></strong></article>
-            <article class="stat-card"><span>Academic programmes</span><strong><?php echo $programmeCount; ?></strong></article>
-            <article class="stat-card"><span>Pending enquiries</span><strong><?php echo $pendingCount; ?></strong></article>
-            <article class="stat-card"><span>Resolved enquiries</span><strong><?php echo $resolvedCount; ?></strong></article>
+            <article class="stat-card stat-card-flex">
+                <span>Registered students</span>
+                <strong><?php echo $studentCount; ?></strong>
+            </article>
+            <article class="stat-card stat-card-flex">
+                <span>Academic programmes</span>
+                <strong><?php echo $programmeCount; ?></strong>
+            </article>
+            <article class="stat-card stat-card-flex">
+                <span>Pending enquiries</span>
+                <strong><?php echo $pendingCount; ?></strong>
+            </article>
+            <article class="stat-card stat-card-flex">
+                <span>Resolved enquiries</span>
+                <strong><?php echo $resolvedCount; ?></strong>
+            </article>
         </div>
 
         <section class="panel">
