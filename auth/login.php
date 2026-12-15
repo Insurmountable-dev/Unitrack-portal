@@ -5,7 +5,10 @@ require_once __DIR__ . '/../config/database.php';
 $errors = [];
 
 if (!empty($_SESSION['user_id'])) {
-    header('Location: ' . $baseUrl . '/index.php');
+    $dashboardUrl = $_SESSION['role'] === 'admin'
+        ? $baseUrl . '/admin/dashboard.php'
+        : $baseUrl . '/student/dashboard.php';
+    header('Location: ' . $dashboardUrl);
     exit;
 }
 
@@ -36,7 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['role'] = $user['role'];
                 $_SESSION['flash_success'] = 'Welcome to UniTrack Portal.';
 
-                header('Location: ' . $baseUrl . '/index.php');
+                $dashboardUrl = $user['role'] === 'admin'
+                    ? $baseUrl . '/admin/dashboard.php'
+                    : $baseUrl . '/student/dashboard.php';
+                header('Location: ' . $dashboardUrl);
                 exit;
             }
         }

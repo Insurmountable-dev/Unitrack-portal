@@ -640,6 +640,20 @@
         grid-column: 1;
     }
 
+    .adm-header,
+    .stu-header {
+        width: 100%;
+    }
+
+    .adm-account,
+    .stu-profile-menu {
+        margin-left: auto;
+    }
+
+    .table-wrap {
+        max-width: 100%;
+    }
+
     .form-group-full,
     .details-full {
         grid-column: 1;

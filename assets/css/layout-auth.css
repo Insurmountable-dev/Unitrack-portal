@@ -179,4 +179,9 @@
         flex-direction: column;
         justify-content: center;
     }
+
+    .auth-card .form-grid,
+    .auth-card .form-section .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
