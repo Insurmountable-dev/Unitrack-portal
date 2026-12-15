@@ -74,7 +74,7 @@ require_once __DIR__ . '/../includes/navbar.php';
             </dl>
             <form method="post" action="delete.php?id=<?php echo (int) $studentId; ?>" class="form-actions delete-actions">
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
-                <button type="submit" class="button button-danger">Yes, delete student</button>
+                <button type="submit" class="button button-danger"><?php echo icon('trash-2', 'icon-sm'); ?> Yes, delete student</button>
                 <a class="button button-secondary" href="../admin/students.php">Cancel</a>
             </form>
         </section>

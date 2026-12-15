@@ -30,8 +30,8 @@ require_once __DIR__ . '/../includes/navbar.php';
         <div class="page-header">
             <div><p class="eyebrow">Student record</p><h1>Individual student information</h1></div>
             <div class="page-actions">
-                <a class="button button-primary" href="edit.php?id=<?php echo (int) $studentId; ?>">Edit</a>
-                <a class="button button-secondary" href="../admin/students.php">Back</a>
+                <a class="button button-primary" href="edit.php?id=<?php echo (int) $studentId; ?>"><?php echo icon('pencil', 'icon-sm'); ?> Edit</a>
+                <a class="button button-secondary" href="../admin/students.php"><?php echo icon('chevron-right', 'icon-sm'); ?> Back</a>
             </div>
         </div>
         <section class="panel">

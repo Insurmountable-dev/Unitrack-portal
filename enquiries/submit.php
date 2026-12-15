@@ -52,7 +52,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php require_once __DIR__ . '/../includes/headers/student-header.php'; ?>
         <div class="page-header">
             <div><p class="eyebrow">Student support</p><h1>Submit an enquiry</h1></div>
-            <a class="button button-secondary" href="index.php">View enquiries</a>
+            <a class="button button-secondary" href="index.php"><?php echo icon('message-square', 'icon-sm'); ?> View enquiries</a>
         </div>
         <?php if ($errors): ?>
             <div class="alert alert-error"><?php foreach ($errors as $error): ?><p><?php echo e($error); ?></p><?php endforeach; ?></div>
@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     <textarea id="message" name="message" maxlength="5000" rows="7" required><?php echo e($message); ?></textarea>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="button button-primary">Submit enquiry</button>
+                    <button type="submit" class="button button-primary"><?php echo icon('message-square', 'icon-sm'); ?> Submit enquiry</button>
                     <a class="button button-secondary" href="index.php">Cancel</a>
                 </div>
             </form>

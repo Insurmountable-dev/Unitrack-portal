@@ -64,6 +64,14 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.form-actions .button,
+.page-actions .button,
+.table-actions .action-link,
+.inline-status-form .button {
+    gap: var(--space-2);
 }
 
 .page-header {
@@ -125,6 +133,10 @@
 .stat-grid,
 .feature-grid,
 .programmes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-grid-four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -339,6 +351,26 @@ tbody tr:hover {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.action-link {
+    min-height: var(--tap-target);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    border-radius: var(--radius-control);
+    padding-inline: var(--space-2);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.action-link:hover {
+    background: var(--color-cream);
+}
+
+.action-link-danger {
+    color: var(--color-danger);
 }
 
 .empty-state {

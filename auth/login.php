@@ -85,7 +85,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="password" type="password" name="password" maxlength="255" required>
             </div>
-            <button type="submit" class="button button-primary button-full">Sign in</button>
+            <button type="submit" class="button button-primary button-full"><?php echo icon('shield-check', 'icon-sm'); ?> Sign in</button>
         </form>
         <p class="auth-switch">New student? <a href="register.php">Create an account</a></p>
         </div>

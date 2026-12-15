@@ -61,7 +61,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         <div class="page-header">
             <div><p class="eyebrow">Student services</p><h1><?php echo $_SESSION['role'] === 'admin' ? 'Student enquiries' : 'My enquiries'; ?></h1></div>
             <?php if ($_SESSION['role'] === 'student'): ?>
-                <a class="button button-primary" href="submit.php">Submit enquiry</a>
+                <a class="button button-primary" href="submit.php"><?php echo icon('plus', 'icon-sm'); ?> Submit enquiry</a>
             <?php endif; ?>
         </div>
 
@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                 <td><span class="status status-<?php echo e(strtolower(str_replace(' ', '-', $enquiry['status']))); ?>"><?php echo e($enquiry['status']); ?></span></td>
                                 <td><?php echo e(date('d M Y', strtotime($enquiry['created_at']))); ?></td>
                                 <td>
-                                    <a href="view.php?id=<?php echo (int) $enquiry['enquiry_id']; ?>">View</a>
+                                    <a class="action-link" href="view.php?id=<?php echo (int) $enquiry['enquiry_id']; ?>" aria-label="View enquiry"><?php echo icon('eye', 'icon-sm'); ?> View</a>
                                     <?php if ($_SESSION['role'] === 'admin'): ?>
                                         <form method="post" action="index.php" class="inline-status-form">
                                             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
@@ -107,7 +107,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                                     <option value="<?php echo e($status); ?>" <?php echo $enquiry['status'] === $status ? 'selected' : ''; ?>><?php echo e($status); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
-                                            <button type="submit" class="button button-secondary">Update</button>
+                                            <button type="submit" class="button button-secondary"><?php echo icon('circle-check', 'icon-sm'); ?> Update</button>
                                         </form>
                                     <?php endif; ?>
                                 </td>

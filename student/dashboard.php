@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="eyebrow">Student portal</p>
                 <h1>Welcome back, <?php echo e($student['first_name']); ?></h1>
             </div>
-            <a class="button button-primary" href="edit-profile.php">Edit profile</a>
+            <a class="button button-primary" href="edit-profile.php"><?php echo icon('pencil', 'icon-sm'); ?> Edit profile</a>
         </div>
 
         <?php if (!empty($_SESSION['flash_success'])): ?>
@@ -129,7 +129,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <div class="empty-state">
                     <h3>No enquiries submitted</h3>
                     <p>Department questions and requests you submit will appear here.</p>
-                    <a class="button button-secondary" href="../enquiries/submit.php">Submit an enquiry</a>
+                    <a class="button button-secondary" href="../enquiries/submit.php"><?php echo icon('message-square', 'icon-sm'); ?> Submit an enquiry</a>
                 </div>
             <?php endif; ?>
         </section>

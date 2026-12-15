@@ -34,7 +34,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <p class="eyebrow">Administration</p>
                 <h1>Administrator dashboard</h1>
             </div>
-            <a class="button button-primary" href="students.php?action=add">Register student</a>
+            <a class="button button-primary" href="students.php?action=add"><?php echo icon('plus', 'icon-sm'); ?> Register student</a>
         </div>
 
         <?php if (!empty($_SESSION['flash_success'])): ?>
@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     <td><?php echo e($student['programme_name'] ?: 'Not assigned'); ?></td>
                                     <td><?php echo e(date('d M Y', strtotime($student['created_at']))); ?></td>
                                     <td><span class="badge badge-status">Registered</span></td>
-                                    <td class="table-actions"><a href="../records/view.php?id=<?php echo (int) $student['student_id']; ?>">View</a></td>
+                                    <td class="table-actions"><a class="action-link" href="../records/view.php?id=<?php echo (int) $student['student_id']; ?>" aria-label="View student"><?php echo icon('eye', 'icon-sm'); ?> View</a></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

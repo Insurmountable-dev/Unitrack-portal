@@ -111,7 +111,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         <div class="page-header">
             <div><p class="eyebrow">Academic administration</p><h1>Academic programmes</h1></div>
             <?php if ($action !== 'add' && $action !== 'edit' && $action !== 'delete'): ?>
-                <a class="button button-primary" href="index.php?action=add">Add programme</a>
+                <a class="button button-primary" href="index.php?action=add"><?php echo icon('plus', 'icon-sm'); ?> Add programme</a>
             <?php endif; ?>
         </div>
 
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                         <textarea id="description" name="description" maxlength="3000" rows="4"><?php echo e($programme['description']); ?></textarea>
                     </div>
                     <div class="form-actions form-group-full">
-                        <button type="submit" class="button button-primary">Save programme</button>
+                        <button type="submit" class="button button-primary"><?php echo icon('circle-check', 'icon-sm'); ?> Save programme</button>
                         <a class="button button-secondary" href="index.php">Cancel</a>
                     </div>
                 </form>
@@ -175,9 +175,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                                     <td><?php echo e($item['programme_code']); ?></td>
                                     <td><?php echo e($item['duration']); ?></td>
                                     <td class="table-actions">
-                                        <a href="view.php?id=<?php echo (int) $item['programme_id']; ?>">View</a>
-                                        <a href="index.php?action=edit&amp;id=<?php echo (int) $item['programme_id']; ?>">Edit</a>
-                                        <a class="text-danger" href="index.php?action=delete&amp;id=<?php echo (int) $item['programme_id']; ?>">Delete</a>
+                                        <a class="action-link" href="view.php?id=<?php echo (int) $item['programme_id']; ?>" aria-label="View programme"><?php echo icon('eye', 'icon-sm'); ?> View</a>
+                                        <a class="action-link" href="index.php?action=edit&amp;id=<?php echo (int) $item['programme_id']; ?>" aria-label="Edit programme"><?php echo icon('pencil', 'icon-sm'); ?> Edit</a>
+                                        <a class="action-link action-link-danger" href="index.php?action=delete&amp;id=<?php echo (int) $item['programme_id']; ?>" aria-label="Delete programme"><?php echo icon('trash-2', 'icon-sm'); ?> Delete</a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

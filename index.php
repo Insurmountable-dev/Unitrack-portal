@@ -147,15 +147,19 @@ require_once __DIR__ . '/includes/navbar.php';
             <dl class="contact-details">
                 <div>
                     <dt>Email</dt>
-                    <dd><?php echo e($siteConfig['email']); ?></dd>
+                    <dd><?php echo icon('mail', 'icon-sm'); ?> <?php echo e($siteConfig['email']); ?></dd>
                 </div>
                 <div>
                     <dt>Phone</dt>
-                    <dd><?php echo e($siteConfig['phone']); ?></dd>
+                    <dd><?php echo icon('phone', 'icon-sm'); ?> <?php echo e($siteConfig['phone']); ?></dd>
                 </div>
                 <div>
                     <dt>Address</dt>
-                    <dd><?php echo e($siteConfig['address']); ?></dd>
+                    <dd><?php echo icon('map-pin', 'icon-sm'); ?> <?php echo e($siteConfig['address']); ?></dd>
+                </div>
+                <div>
+                    <dt>Office hours</dt>
+                    <dd><?php echo icon('clock', 'icon-sm'); ?> <?php echo e($siteConfig['office_hours']); ?></dd>
                 </div>
             </dl>
         </div>

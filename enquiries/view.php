@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/navbar.php';
         <?php endif; ?>
         <div class="page-header">
             <div><p class="eyebrow">Enquiry information</p><h1>Enquiry details</h1></div>
-            <a class="button button-secondary" href="index.php">Back to enquiries</a>
+            <a class="button button-secondary" href="index.php"><?php echo icon('chevron-right', 'icon-sm'); ?> Back to enquiries</a>
         </div>
         <section class="panel">
             <?php if ($enquiry): ?>

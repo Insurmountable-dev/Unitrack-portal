@@ -216,7 +216,7 @@ require_once __DIR__ . '/../includes/navbar.php';
                     </div>
                 </fieldset>
                 <div class="form-actions form-group-full">
-                    <button type="submit" class="button button-primary">Save changes</button>
+                    <button type="submit" class="button button-primary"><?php echo icon('circle-check', 'icon-sm'); ?> Save changes</button>
                     <a class="button button-secondary" href="profile.php">Cancel</a>
                 </div>
             </form>

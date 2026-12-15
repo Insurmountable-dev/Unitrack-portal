@@ -48,9 +48,9 @@ require_once __DIR__ . '/../includes/navbar.php';
                 <h1>Academic programme</h1>
             </div>
             <?php if ($_SESSION['role'] === 'student'): ?>
-                <a class="button button-secondary" href="../student/dashboard.php">Student dashboard</a>
+                <a class="button button-secondary" href="../student/dashboard.php"><?php echo icon('layout-dashboard', 'icon-sm'); ?> Student dashboard</a>
             <?php else: ?>
-                <a class="button button-secondary" href="index.php">All programmes</a>
+                <a class="button button-secondary" href="index.php"><?php echo icon('book-open', 'icon-sm'); ?> All programmes</a>
             <?php endif; ?>
         </div>
         <section class="panel">
